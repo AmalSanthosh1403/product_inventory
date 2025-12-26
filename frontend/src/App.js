@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import {
   Container,
   Table,
@@ -41,18 +41,18 @@ function App() {
     setSnackbar({ ...snackbar, open: false });
   };
 
-  const fetchProducts = async () => {
+  const fetchProducts = useCallback(async () => {
     try {
       const res = await API.get("products/");
       setProducts(res.data);
-    } catch (err) {
+    } catch {
       showSnackbar("Failed to load products", "error");
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchProducts();
-  }, []);
+  }, [fetchProducts]);
 
   const handleOpenAdd = () => {
     setFormData({ name: "", price: "", stock: "" });
@@ -70,12 +70,13 @@ function App() {
     try {
       if (editingId) {
         await API.put(`products/${editingId}/`, formData);
+        showSnackbar("Product updated successfully");
       } else {
         await API.post("products/", formData);
+        showSnackbar("Product added successfully");
       }
       setOpen(false);
       fetchProducts();
-      showSnackbar(Edit ? "Product updated successfully" : "Product added successfully");
     } catch (err) {
       const msg = Object.values(err).flat()[0] || "Something went wrong";
       showSnackbar(msg, "error");
@@ -95,12 +96,11 @@ function App() {
 
   return (
     <Container>
-      <Typography variant="h4" sx={{ mt: 4, mb: 3, fontWeight: 'bold' }}>
+      <Typography variant="h4" sx={{ mt: 4, mb: 3, fontWeight: "bold" }}>
         Product Inventory
         <Button
           startIcon={<Add />}
           variant="contained"
-          color="primary"
           sx={{ float: "right" }}
           onClick={handleOpenAdd}
         >
@@ -115,7 +115,9 @@ function App() {
               <TableCell sx={{ fontWeight: "bold" }}>Name</TableCell>
               <TableCell sx={{ fontWeight: "bold" }}>Price</TableCell>
               <TableCell sx={{ fontWeight: "bold" }}>Stock</TableCell>
-              <TableCell align="right" sx={{ fontWeight: "bold" }}>Actions</TableCell>
+              <TableCell align="right" sx={{ fontWeight: "bold" }}>
+                Actions
+              </TableCell>
             </TableRow>
           </TableHead>
 
@@ -135,6 +137,7 @@ function App() {
                 </TableCell>
               </TableRow>
             ))}
+
             {products.length === 0 && (
               <TableRow>
                 <TableCell colSpan={4} align="center">
@@ -161,7 +164,11 @@ function App() {
         onClose={handleCloseSnackbar}
         anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
       >
-        <Alert onClose={handleCloseSnackbar} severity={snackbar.severity} sx={{ width: "100%" }}>
+        <Alert
+          onClose={handleCloseSnackbar}
+          severity={snackbar.severity}
+          sx={{ width: "100%" }}
+        >
           {snackbar.message}
         </Alert>
       </Snackbar>
