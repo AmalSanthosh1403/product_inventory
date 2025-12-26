@@ -1,31 +1,37 @@
-# Product Inventory API
+# Product Inventory Management System
 
-Product Inventory REST API built using Django and Django REST Framework.
+A full-stack web application for managing product stock, featuring a **Django REST Framework** backend and a **React** frontend built with **Material UI**.
 
----
+## 📁 Project Structure
 
-## Features
+* **backend/**: Django REST Framework API and SQLite database.
+* **frontend/**: React.js SPA (Single Page Application) built with MUI.
 
-- List all products
-- Create a new product
-- Update an existing product
-- Delete a product
-- Validation to ensure product price and stock is not negative
-
----
-
-## Tech Stack
-
-- Python
-- Django
-- Django REST Framework
-- SQLite
-
----
-
-## Project Setup
-
-### 1. Clone the repository
+### Clone the repository
 ```bash
-git clone 
-cd product_inventory_be
+git clone [https://github.com/AmalSanthosh1403/product_inventory.git](https://github.com/AmalSanthosh1403/product_inventory.git)
+cd product_inventory
+
+## 🛠 Tech Stack
+- **Backend:** Python, Django, Django REST Framework
+- **Frontend:** React, Material UI (MUI), Axios
+- **Database:** SQLite (Development)
+
+---
+
+## 🚀 Installation & Setup
+
+### 1. Backend Setup
+```bash
+cd backend
+python -m venv venv
+# Windows: venv\Scripts\activate | Mac/Linux: source venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+
+### 2. Frontend Setup
+```bash
+cd frontend
+npm install
+npm start
